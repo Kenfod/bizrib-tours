@@ -11,7 +11,7 @@ function Tours() {
   return (
     <>
       <Row type="horizontal">
-        <Heading as="h1">All Tour Trips</Heading>
+        <Heading as="h1">All Tour Routes</Heading>
         <p>Filter / Sort</p>
       </Row>
 

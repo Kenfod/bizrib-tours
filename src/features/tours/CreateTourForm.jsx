@@ -28,7 +28,7 @@ function CreateTourForm() {
   });
 
   function onSubmit(data) {
-    mutate(data);
+    mutate({ ...data, image: data.image[0] });
   }
 
   function onError(errors) {
@@ -112,8 +112,18 @@ function CreateTourForm() {
         />
       </FormRow>
 
-      <FormRow label="Tour Photo">
-        <FileInput id="image" accept="image/*" />
+      <FormRow
+        label="Tour Photo"
+        disabled={isCreating}
+        error={errors?.image?.message}
+      >
+        <FileInput
+          id="image"
+          accept="image/*"
+          {...register("image", {
+            required: "This field is required",
+          })}
+        />
       </FormRow>
 
       <FormRow>
