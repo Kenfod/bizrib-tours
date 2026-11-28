@@ -11,31 +11,41 @@ export async function getTours() {
   return data;
 }
 
-export async function createTour(newTour) {
+export async function createEditTour(newTour, id) {
+  const hasImagePath = newTour.image?.startsWith?.(supabaseUrl);
+
   const imageName = `${Math.random()}-${newTour.image.name}`.replaceAll(
     "/",
     "",
   );
-  const imagePath = `${supabaseUrl}/storage/v1/object/public/tour-images/${imageName}`;
+  const imagePath = hasImagePath
+    ? newTour.image
+    : `${supabaseUrl}/storage/v1/object/public/tour-images/${imageName}`;
 
-  // 1. Create Tour Trip
-  const { data, error } = await supabase
-    .from("tours")
-    .insert([{ ...newTour, image: imagePath }])
-    .select()
-    .single();
+  // 1. Create/Edit Tour Trip
+  let query = supabase.from("tours");
+
+  //  A) CREATE
+  if (!id) query = query.insert([{ ...newTour, image: imagePath }]);
+
+  // B) EDIT
+  if (id) query = query.update({ ...newTour, image: imagePath }).eq("id", id);
+
+  const { data, error } = await query.select().single();
 
   if (error) {
     console.error(error);
     throw new Error("Tour trip could not be created");
   }
 
-  // 2. Upload image
+  // 2. Upload image(skip if keeping existing image URL)
+  if (hasImagePath) return data;
+
   const { error: storageError } = await supabase.storage
     .from("tour-images")
     .upload(imageName, newTour.image);
 
-  // 3. Delete cabin IF there was an error uploading image
+  // 3. Delete cabin IF there was an error uploading the image
   if (storageError) {
     await supabase.from("tours").delete().eq("id", data.id);
     console.error(storageError);
