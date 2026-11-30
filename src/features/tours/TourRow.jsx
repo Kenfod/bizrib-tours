@@ -1,11 +1,9 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import toast from "react-hot-toast";
 import styled from "styled-components";
+import { useState } from "react";
 
-import { formatCurrency } from "../../utils/helpers";
-import { deleteTour } from "../../services/apiTours";
 import CreateTourForm from "./CreateTourForm";
+import { useDeleteTour } from "./useDeleteTour";
+import { formatCurrency } from "../../utils/helpers";
 
 const TableRow = styled.div`
   display: grid;
@@ -48,23 +46,9 @@ const Discount = styled.div`
 
 function TourRow({ tour }) {
   const [showForm, setShowForm] = useState(false);
+  const { isDeleting, deleteTour } = useDeleteTour();
 
   const { id: tourId, name, maxCapacity, regularPrice, discount, image } = tour;
-
-  const queryClient = useQueryClient();
-
-  const { isPending: isDeleting, mutate } = useMutation({
-    // mutationFn: (id) => deleteTour(id),
-    mutationFn: deleteTour,
-    onSuccess: () => {
-      toast.success("Tour trip successfully deleted");
-
-      queryClient.invalidateQueries({
-        queryKey: ["tours"],
-      });
-    },
-    onError: (err) => toast.error(err.message),
-  });
 
   return (
     <>
@@ -73,10 +57,14 @@ function TourRow({ tour }) {
         <Tour>{name}</Tour>
         <div>{maxCapacity} guests</div>
         <Price>{formatCurrency(regularPrice)}</Price>
-        <Discount>{formatCurrency(discount)}</Discount>
+        {discount ? (
+          <Discount>{formatCurrency(discount)}</Discount>
+        ) : (
+          <span>&mdash;</span>
+        )}
         <div>
           <button onClick={() => setShowForm((show) => !show)}>Edit</button>
-          <button onClick={() => mutate(tourId)} disabled={isDeleting}>
+          <button onClick={() => deleteTour(tourId)} disabled={isDeleting}>
             Delete
           </button>
         </div>

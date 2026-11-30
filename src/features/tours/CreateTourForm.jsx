@@ -1,5 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import toast from "react-hot-toast";
+import { useForm } from "react-hook-form";
 
 import Input from "../../ui/Input";
 import Form from "../../ui/Form";
@@ -8,10 +7,14 @@ import FileInput from "../../ui/FileInput";
 import Textarea from "../../ui/Textarea";
 import FormRow from "../../ui/FormRow";
 
-import { useForm } from "react-hook-form";
-import { createEditTour } from "../../services/apiTours";
+import { useCreateTour } from "./useCreateTour";
+import { useEditTour } from "./useEditTour";
 
 function CreateTourForm({ tourToEdit = {} }) {
+  const { isCreating, createTour } = useCreateTour();
+  const { isEditing, editTour } = useEditTour();
+  const isWorking = isCreating || isEditing;
+
   const { id: editId, ...editValues } = tourToEdit;
   const isEditSession = Boolean(editId);
 
@@ -20,36 +23,27 @@ function CreateTourForm({ tourToEdit = {} }) {
   });
   const { errors } = formState;
 
-  const queryClient = useQueryClient();
-
-  const { mutate: createTour, isPending: isCreating } = useMutation({
-    mutationFn: createEditTour,
-    onSuccess: () => {
-      toast.success("New Tour Route successfully created");
-      queryClient.invalidateQueries({ queryKey: ["tours"] });
-      reset();
-    },
-    onError: (err) => toast.error(err.message),
-  });
-
-  const { mutate: editTour, isPending: isEditing } = useMutation({
-    mutationFn: ({ newTourData, id }) => createEditTour(newTourData, id),
-    onSuccess: () => {
-      toast.success("New Tour Route successfully edited");
-      queryClient.invalidateQueries({ queryKey: ["tours"] });
-      reset();
-    },
-    onError: (err) => toast.error(err.message),
-  });
-
-  const isWorking = isCreating || isEditing;
-
   function onSubmit(data) {
     const image = typeof data.image === "string" ? data.image : data.image[0];
 
     if (isEditSession)
-      editTour({ newTourData: { ...data, image }, id: editId });
-    else createTour({ ...data, image: data.image[0] });
+      editTour(
+        { newTourData: { ...data, image }, id: editId },
+        {
+          onSuccess: (data) => {
+            reset();
+          },
+        },
+      );
+    else
+      createTour(
+        { ...data, image: image },
+        {
+          onSuccess: (data) => {
+            reset();
+          },
+        },
+      );
   }
 
   function onError(errors) {
@@ -119,7 +113,6 @@ function CreateTourForm({ tourToEdit = {} }) {
 
       <FormRow
         label="Description for website"
-        disabled={isWorking}
         error={errors?.description?.message}
       >
         <Textarea
