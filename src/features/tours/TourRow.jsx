@@ -4,6 +4,8 @@ import { useState } from "react";
 import CreateTourForm from "./CreateTourForm";
 import { useDeleteTour } from "./useDeleteTour";
 import { formatCurrency } from "../../utils/helpers";
+import { HiPencil, HiSquare2Stack, HiTrash } from "react-icons/hi2";
+import { useCreateTour } from "./useCreateTour";
 
 const TableRow = styled.div`
   display: grid;
@@ -47,8 +49,27 @@ const Discount = styled.div`
 function TourRow({ tour }) {
   const [showForm, setShowForm] = useState(false);
   const { isDeleting, deleteTour } = useDeleteTour();
+  const { isCreating, createTour } = useCreateTour();
+  const {
+    id: tourId,
+    name,
+    maxCapacity,
+    regularPrice,
+    discount,
+    image,
+    description,
+  } = tour;
 
-  const { id: tourId, name, maxCapacity, regularPrice, discount, image } = tour;
+  function handleDuplicate() {
+    createTour({
+      name: `Copy of ${name}`,
+      maxCapacity,
+      regularPrice,
+      discount,
+      image,
+      description,
+    });
+  }
 
   return (
     <>
@@ -63,9 +84,14 @@ function TourRow({ tour }) {
           <span>&mdash;</span>
         )}
         <div>
-          <button onClick={() => setShowForm((show) => !show)}>Edit</button>
+          <button disabled={isCreating} onClick={handleDuplicate}>
+            <HiSquare2Stack />
+          </button>
+          <button onClick={() => setShowForm((show) => !show)}>
+            <HiPencil />
+          </button>
           <button onClick={() => deleteTour(tourId)} disabled={isDeleting}>
-            Delete
+            <HiTrash />
           </button>
         </div>
       </TableRow>
