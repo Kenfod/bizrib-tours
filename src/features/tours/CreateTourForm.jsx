@@ -10,7 +10,7 @@ import FormRow from "../../ui/FormRow";
 import { useCreateTour } from "./useCreateTour";
 import { useEditTour } from "./useEditTour";
 
-function CreateTourForm({ tourToEdit = {} }) {
+function CreateTourForm({ tourToEdit = {}, onCloseModal }) {
   const { isCreating, createTour } = useCreateTour();
   const { isEditing, editTour } = useEditTour();
   const isWorking = isCreating || isEditing;
@@ -32,6 +32,7 @@ function CreateTourForm({ tourToEdit = {} }) {
         {
           onSuccess: (data) => {
             reset();
+            onCloseModal?.();
           },
         },
       );
@@ -41,6 +42,7 @@ function CreateTourForm({ tourToEdit = {} }) {
         {
           onSuccess: (data) => {
             reset();
+            onCloseModal?.();
           },
         },
       );
@@ -51,7 +53,10 @@ function CreateTourForm({ tourToEdit = {} }) {
   }
 
   return (
-    <Form onSubmit={handleSubmit(onSubmit, onError)}>
+    <Form
+      onSubmit={handleSubmit(onSubmit, onError)}
+      type={onCloseModal ? "modal" : "regular"}
+    >
       <FormRow label="Tour Trip" error={errors?.name?.message}>
         <Input
           type="text"
@@ -142,7 +147,11 @@ function CreateTourForm({ tourToEdit = {} }) {
 
       <FormRow>
         {/* type is an HTML attribute! */}
-        <Button $variation="secondary" type="reset">
+        <Button
+          $variation="secondary"
+          type="reset"
+          onClick={() => onCloseModal?.()}
+        >
           Cancel
         </Button>
         <Button disabled={isWorking}>

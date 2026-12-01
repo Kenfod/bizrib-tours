@@ -1,13 +1,9 @@
-import { useState } from "react";
 import TourTable from "../features/tours/TourTable";
 import Heading from "../ui/Heading";
 import Row from "../ui/Row";
-import Button from "../ui/Button";
-import CreateTourForm from "../features/tours/CreateTourForm";
+import AddTour from "../features/tours/AddTour";
 
 function Tours() {
-  const [showForm, setShowForm] = useState(false);
-
   return (
     <>
       <Row type="horizontal">
@@ -17,11 +13,7 @@ function Tours() {
 
       <Row>
         <TourTable />
-
-        <Button onClick={() => setShowForm((show) => !show)}>
-          Add New Tour
-        </Button>
-        {showForm && <CreateTourForm />}
+        <AddTour />
       </Row>
     </>
   );
