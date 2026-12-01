@@ -16,14 +16,14 @@ module.exports = {
       "warn",
       { allowConstantExport: true },
     ],
-    // "react/prop-types": "off", // 👈 I added this line here to disable React prop-types errors
-    // "no-unused-vars": [
-    //   "error",
-    //   {
-    //     argsIgnorePattern: "^_",
-    //     varsIgnorePattern: "^_",
-    //     caughtErrorsIgnorePattern: "^_",
-    //   },
-    // ],
+    "react/prop-types": "off", // 👈 I added this line here to disable React prop-types errors
+    "no-unused-vars": [
+      "error",
+      {
+        argsIgnorePattern: "^_",
+        varsIgnorePattern: "^_",
+        caughtErrorsIgnorePattern: "^_",
+      },
+    ],
   },
 };
