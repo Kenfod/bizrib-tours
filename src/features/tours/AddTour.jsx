@@ -1,25 +1,19 @@
 import Button from "../../ui/Button";
 import CreateTourForm from "./CreateTourForm";
 import Modal from "../../ui/Modal";
-import TourTable from "./TourTable";
 
 function AddTour() {
   return (
-    <Modal>
-      <Modal.Open opens="tour-form">
-        <Button>Add New Tour</Button>
-      </Modal.Open>
-      <Modal.Window name="tour-form">
-        <CreateTourForm />
-      </Modal.Window>
-
-      <Modal.Open opens="table">
-        <Button>Show Table</Button>
-      </Modal.Open>
-      <Modal.Window name="table">
-        <TourTable />
-      </Modal.Window>
-    </Modal>
+    <div>
+      <Modal>
+        <Modal.Open opens="tour-form">
+          <Button>Add New Tour</Button>
+        </Modal.Open>
+        <Modal.Window name="tour-form">
+          <CreateTourForm />
+        </Modal.Window>
+      </Modal>
+    </div>
   );
 }
 
