@@ -4,6 +4,7 @@ import Spinner from "../../ui/Spinner";
 import TourRow from "./TourRow";
 import { useTours } from "./useTours";
 import Table from "../../ui/Table";
+import Menus from "../../ui/Menus";
 
 const TableHeader = styled.header`
   display: grid;
@@ -26,21 +27,23 @@ function TourTable() {
   if (isLoading) return <Spinner />;
 
   return (
-    <Table columns="0.6fr 1.8fr 2.2fr 1fr 1fr 1fr">
-      <Table.Header>
-        <div></div>
-        <div>Tour</div>
-        <div>Capacity</div>
-        <div>Price</div>
-        <div>Discount</div>
-        <div></div>
-      </Table.Header>
+    <Menus>
+      <Table columns="0.6fr 1.8fr 2.2fr 1fr 1fr 1fr">
+        <Table.Header>
+          <div></div>
+          <div>Tour</div>
+          <div>Capacity</div>
+          <div>Price</div>
+          <div>Discount</div>
+          <div></div>
+        </Table.Header>
 
-      <Table.Body
-        data={tours}
-        render={(tour) => <TourRow tour={tour} key={tour.id} />}
-      />
-    </Table>
+        <Table.Body
+          data={tours}
+          render={(tour) => <TourRow tour={tour} key={tour.id} />}
+        />
+      </Table>
+    </Menus>
   );
 }
 
