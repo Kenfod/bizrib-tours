@@ -36,9 +36,10 @@ function TourTable() {
         <div></div>
       </Table.Header>
 
-      {tours.map((tour) => (
-        <TourRow tour={tour} key={tour.id} />
-      ))}
+      <Table.Body
+        data={tours}
+        render={(tour) => <TourRow tour={tour} key={tour.id} />}
+      />
     </Table>
   );
 }
