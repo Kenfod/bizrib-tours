@@ -11,6 +11,7 @@ function TourTable() {
 
   if (isLoading) return <Spinner />;
 
+  // 1) FILTER
   const filterValue = searchParams.get("discount") || "all";
 
   let filteredTours;
@@ -19,6 +20,23 @@ function TourTable() {
     filteredTours = tours.filter((tour) => tour.discount === 0);
   if (filterValue === "with-discount")
     filteredTours = tours.filter((tour) => tour.discount > 0);
+
+  //2) SORT
+  const sortBy = searchParams.get("sortBy") || "name-asc";
+  const [field, direction] = sortBy.split("-");
+  const modifier = direction === "asc" ? 1 : -1;
+  const sortedTours = [...filteredTours].sort((a, b) =>
+    typeof a[field] === "string"
+      ? a[field].localeCompare(b[field]) * modifier
+      : (a[field] - b[field]) * modifier,
+  );
+
+  // const sortBy = searchParams.get("sortBy") || "startDate-asc";
+  // const [field, direction] = sortBy.split("-");
+  // const modifier = direction === "asc" ? 1 : -1;
+  // const sortedTours = filteredTours.sort(
+  //   (a, b) => (a[field] - b[field]) * modifier,
+  // );
 
   return (
     <Menus>
@@ -34,7 +52,8 @@ function TourTable() {
 
         <Table.Body
           // data={tours}
-          data={filteredTours}
+          // data={filteredTours}
+          data={sortedTours}
           render={(tour) => <TourRow tour={tour} key={tour.id} />}
         />
       </Table>
