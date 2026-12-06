@@ -7,7 +7,7 @@ import Table from "../../ui/Table";
 import { formatCurrency } from "../../utils/helpers";
 import { formatDistanceFromNow } from "../../utils/helpers";
 
-const Cabin = styled.div`
+const Tour = styled.div`
   font-size: 1.6rem;
   font-weight: 600;
   color: var(--color-grey-600);
@@ -40,23 +40,23 @@ function BookingRow({
     created_at,
     startDate,
     endDate,
-    numNights,
+    numDays,
     numGuests,
     totalPrice,
     status,
     guests: { fullName: guestName, email },
-    cabins: { name: cabinName },
+    tours: { name: tourName },
   },
 }) {
   const statusToTagName = {
     unconfirmed: "blue",
-    "checked-in": "green",
-    "checked-out": "silver",
+    "on-tour": "green",
+    completed: "silver",
   };
 
   return (
     <Table.Row>
-      <Cabin>{cabinName}</Cabin>
+      <Tour>{tourName}</Tour>
 
       <Stacked>
         <span>{guestName}</span>
@@ -68,7 +68,7 @@ function BookingRow({
           {isToday(new Date(startDate))
             ? "Today"
             : formatDistanceFromNow(startDate)}{" "}
-          &rarr; {numNights} night stay
+          &rarr; {numDays}-day visit
         </span>
         <span>
           {format(new Date(startDate), "MMM dd yyyy")} &mdash;{" "}

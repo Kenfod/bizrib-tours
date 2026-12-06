@@ -4,12 +4,14 @@ import { useTours } from "./useTours";
 import Table from "../../ui/Table";
 import Menus from "../../ui/Menus";
 import { useSearchParams } from "react-router-dom";
+import Empty from "../../ui/Empty";
 
 function TourTable() {
   const { isLoading, tours } = useTours();
   const [searchParams] = useSearchParams();
 
   if (isLoading) return <Spinner />;
+  if (!tours.length) return <Empty resourceName="tours" />;
 
   // 1) FILTER
   const filterValue = searchParams.get("discount") || "all";

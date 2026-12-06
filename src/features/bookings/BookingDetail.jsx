@@ -18,14 +18,14 @@ const HeadingGroup = styled.div`
 
 function BookingDetail() {
   const booking = {};
-  const status = "checked-in";
+  const status = "on-tour";
 
   const moveBack = useMoveBack();
 
   const statusToTagName = {
     unconfirmed: "blue",
-    "checked-in": "green",
-    "checked-out": "silver",
+    "on-tour": "green",
+    completed: "silver",
   };
 
   return (
@@ -41,7 +41,7 @@ function BookingDetail() {
       <BookingDataBox booking={booking} />
 
       <ButtonGroup>
-        <Button variation="secondary" onClick={moveBack}>
+        <Button $variation="secondary" onClick={moveBack}>
           Back
         </Button>
       </ButtonGroup>
