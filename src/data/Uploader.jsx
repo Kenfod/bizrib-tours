@@ -5,14 +5,14 @@ import Button from "../ui/Button";
 import { subtractDates } from "../utils/helpers";
 
 import { bookings } from "./data-bookings";
-import { cabins } from "./data-cabins";
+import { tours } from "./data-tours";
 import { guests } from "./data-guests";
 
 // const originalSettings = {
 //   minBookingLength: 3,
 //   maxBookingLength: 30,
-//   maxGuestsPerBooking: 10,
-//   breakfastPrice: 15,
+//   maxGuestsPerBooking: 8,
+//   breakfastPrice: 70,
 // };
 
 async function deleteGuests() {
@@ -20,8 +20,8 @@ async function deleteGuests() {
   if (error) console.log(error.message);
 }
 
-async function deleteCabins() {
-  const { error } = await supabase.from("cabins").delete().gt("id", 0);
+async function deleteTours() {
+  const { error } = await supabase.from("tours").delete().gt("id", 0);
   if (error) console.log(error.message);
 }
 
@@ -35,8 +35,8 @@ async function createGuests() {
   if (error) console.log(error.message);
 }
 
-async function createCabins() {
-  const { error } = await supabase.from("cabins").insert(cabins);
+async function createTours() {
+  const { error } = await supabase.from("tours").insert(tours);
   if (error) console.log(error.message);
 }
 
@@ -46,29 +46,27 @@ async function createBookings() {
     .from("guests")
     .select("id")
     .order("id");
-  const allGuestIds = guestsIds.map((cabin) => cabin.id);
-  const { data: cabinsIds } = await supabase
-    .from("cabins")
+  const allGuestIds = guestsIds.map((tour) => tour.id);
+  const { data: toursIds } = await supabase
+    .from("tours")
     .select("id")
     .order("id");
-  const allCabinIds = cabinsIds.map((cabin) => cabin.id);
+  const allTourIds = toursIds.map((tour) => tour.id);
 
   const finalBookings = bookings.map((booking) => {
     // Here relying on the order of cabins, as they don't have and ID yet
-    const cabin = cabins.at(booking.cabinId - 1);
-    const numNights = subtractDates(booking.endDate, booking.startDate);
-    const cabinPrice = numNights * (cabin.regularPrice - cabin.discount);
-    const extrasPrice = booking.hasBreakfast
-      ? numNights * 15 * booking.numGuests
-      : 0; // hardcoded breakfast price
-    const totalPrice = cabinPrice + extrasPrice;
+    const tour = tours.at(booking.tourId - 1);
+    const numDays = subtractDates(booking.endDate, booking.startDate);
+    const tourPrice = numDays * (tour.regularPrice - tour.discount);
+    const extrasPrice = booking.useSgr ? numDays * 70 * booking.numGuests : 0; // hardcoded breakfast price
+    const totalPrice = tourPrice + extrasPrice;
 
     let status;
     if (
       isPast(new Date(booking.endDate)) &&
       !isToday(new Date(booking.endDate))
     )
-      status = "checked-out";
+      status = "completed";
     if (
       isFuture(new Date(booking.startDate)) ||
       isToday(new Date(booking.startDate))
@@ -80,16 +78,16 @@ async function createBookings() {
       isPast(new Date(booking.startDate)) &&
       !isToday(new Date(booking.startDate))
     )
-      status = "checked-in";
+      status = "on-tour";
 
     return {
       ...booking,
-      numNights,
-      cabinPrice,
+      numDays,
+      tourPrice,
       extrasPrice,
       totalPrice,
       guestId: allGuestIds.at(booking.guestId - 1),
-      cabinId: allCabinIds.at(booking.cabinId - 1),
+      tourId: allTourIds.at(booking.tourId - 1),
       status,
     };
   });
@@ -108,11 +106,11 @@ function Uploader() {
     // Bookings need to be deleted FIRST
     await deleteBookings();
     await deleteGuests();
-    await deleteCabins();
+    await deleteTours();
 
     // Bookings need to be created LAST
     await createGuests();
-    await createCabins();
+    await createTours();
     await createBookings();
 
     setIsLoading(false);
