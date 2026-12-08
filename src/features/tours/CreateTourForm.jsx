@@ -30,7 +30,7 @@ function CreateTourForm({ tourToEdit = {}, onCloseModal }) {
       editTour(
         { newTourData: { ...data, image }, id: editId },
         {
-          onSuccess: (data) => {
+          onSuccess: (_data) => {
             reset();
             onCloseModal?.();
           },
@@ -40,7 +40,7 @@ function CreateTourForm({ tourToEdit = {}, onCloseModal }) {
       createTour(
         { ...data, image: image },
         {
-          onSuccess: (data) => {
+          onSuccess: (_data) => {
             reset();
             onCloseModal?.();
           },
@@ -48,7 +48,7 @@ function CreateTourForm({ tourToEdit = {}, onCloseModal }) {
       );
   }
 
-  function onError(errors) {
+  function onError(_errors) {
     // console.log(errors);
   }
 

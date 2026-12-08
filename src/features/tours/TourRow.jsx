@@ -90,7 +90,11 @@ function TourRow({ tour }) {
             <Menus.Toggle id={tourId} />
 
             <Menus.List id={tourId}>
-              <Menus.Button icon={<HiSquare2Stack />} onClick={handleDuplicate}>
+              <Menus.Button
+                icon={<HiSquare2Stack />}
+                onClick={handleDuplicate}
+                disabled={isCreating}
+              >
                 Duplicate
               </Menus.Button>
 
