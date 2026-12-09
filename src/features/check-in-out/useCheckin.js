@@ -3,15 +3,16 @@ import { updateBooking } from "../../services/apiBookings";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-export function useChecking() {
+export function useCheckin() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   const { mutate: checkin, isPending: isCheckingIn } = useMutation({
-    mutationFn: (bookingId) =>
+    mutationFn: ({ bookingId, sgr }) =>
       updateBooking(bookingId, {
         status: "on-tour",
         isPaid: true,
+        ...sgr,
       }),
 
     onSuccess: (data) => {

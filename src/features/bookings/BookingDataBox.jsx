@@ -4,7 +4,7 @@ import {
   HiOutlineChatBubbleBottomCenterText,
   HiOutlineCheckCircle,
   HiOutlineCurrencyDollar,
-  HiOutlineHomeModern,
+  HiOutlineGlobeAlt,
 } from "react-icons/hi2";
 
 import DataItem from "../../ui/DataItem";
@@ -123,7 +123,7 @@ function BookingDataBox({ booking }) {
     <StyledBookingDataBox>
       <Header>
         <div>
-          <HiOutlineHomeModern />
+          <HiOutlineGlobeAlt />
           <p>
             {numDays} days for Tour Route <span>{tourName}</span>
           </p>

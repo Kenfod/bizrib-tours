@@ -54,7 +54,7 @@ async function createBookings() {
   const allTourIds = toursIds.map((tour) => tour.id);
 
   const finalBookings = bookings.map((booking) => {
-    // Here relying on the order of cabins, as they don't have and ID yet
+    // Here relying on the order of tours, as they don't have and ID yet
     const tour = tours.at(booking.tourId - 1);
     const numDays = subtractDates(booking.endDate, booking.startDate);
     const tourPrice = numDays * (tour.regularPrice - tour.discount);

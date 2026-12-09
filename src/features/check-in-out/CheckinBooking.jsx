@@ -6,14 +6,15 @@ import Heading from "../../ui/Heading";
 import ButtonGroup from "../../ui/ButtonGroup";
 import Button from "../../ui/Button";
 import ButtonText from "../../ui/ButtonText";
+import Spinner from "../../ui/Spinner";
 
 import { useMoveBack } from "../../hooks/useMoveBack";
 import { useBooking } from "../bookings/useBooking";
-import Spinner from "../../ui/Spinner";
 import { useEffect, useState } from "react";
 import Checkbox from "../../ui/Checkbox";
 import { formatCurrency } from "../../utils/helpers";
-import { useChecking } from "./useCheckin";
+import { useCheckin } from "./useCheckin";
+import { useSettings } from "../settings/useSettings";
 
 const Box = styled.div`
   /* Box */
@@ -25,27 +26,36 @@ const Box = styled.div`
 
 function CheckinBooking() {
   const [confirmPaid, setConfirmPaid] = useState(false);
+  const [addSgr, setAddSgr] = useState(false);
   const { booking, isLoading } = useBooking();
+  const { settings, isLoading: isLoadingsettings } = useSettings();
 
   useEffect(() => setConfirmPaid(booking?.isPaid ?? false), [booking]);
 
   const moveBack = useMoveBack();
-  const { checkin, isCheckingIn } = useChecking();
+  const { checkin, isCheckingIn } = useCheckin();
 
-  if (isLoading) return <Spinner />;
+  if (isLoading || isLoadingsettings) return <Spinner />;
 
-  const {
-    id: bookingId,
-    guests,
-    totalPrice,
-    numGuests,
-    useSgr,
-    numDays,
-  } = booking;
+  const { id: bookingId, guests, totalPrice, numGuests, useSgr } = booking;
+
+  const optionalSgrPrice = settings.sgrPrice * numGuests;
 
   function handleCheckin() {
     if (!confirmPaid) return;
-    checkin(bookingId);
+
+    if (addSgr) {
+      checkin({
+        bookingId,
+        sgr: {
+          useSgr: true,
+          extrasPrice: optionalSgrPrice,
+          totalPrice: totalPrice + optionalSgrPrice,
+        },
+      });
+    } else {
+      checkin({ bookingId, sgr: {} });
+    }
   }
 
   return (
@@ -57,6 +67,21 @@ function CheckinBooking() {
 
       <BookingDataBox booking={booking} />
 
+      {!useSgr && (
+        <Box>
+          <Checkbox
+            checked={addSgr}
+            onChange={() => {
+              setAddSgr((add) => !add);
+              setConfirmPaid(false);
+            }}
+            id="sgr"
+          >
+            Do you want to use SGR for {formatCurrency(optionalSgrPrice)}?
+          </Checkbox>
+        </Box>
+      )}
+
       <Box>
         <Checkbox
           checked={confirmPaid}
@@ -65,7 +90,9 @@ function CheckinBooking() {
           id="confirm"
         >
           I confirm that {guests.fullName} has paid the total amount of{" "}
-          {formatCurrency(totalPrice)}
+          {!addSgr
+            ? formatCurrency(totalPrice)
+            : `${formatCurrency(totalPrice + optionalSgrPrice)} (${formatCurrency(totalPrice)} + ${formatCurrency(optionalSgrPrice)})`}
         </Checkbox>
       </Box>
 

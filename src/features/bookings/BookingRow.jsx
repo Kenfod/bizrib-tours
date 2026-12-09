@@ -100,7 +100,7 @@ function BookingRow({
               icon={<HiArrowDownOnSquare />}
               onClick={() => navigate(`/checkin/${bookingId}`)}
             >
-              Check in
+              Confirm Tour
             </Menus.Button>
           )}
         </Menus.List>
