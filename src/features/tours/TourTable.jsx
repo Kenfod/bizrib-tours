@@ -1,9 +1,9 @@
+import { useSearchParams } from "react-router-dom";
+import { useTours } from "./useTours";
 import Spinner from "../../ui/Spinner";
 import TourRow from "./TourRow";
-import { useTours } from "./useTours";
 import Table from "../../ui/Table";
 import Menus from "../../ui/Menus";
-import { useSearchParams } from "react-router-dom";
 import Empty from "../../ui/Empty";
 
 function TourTable() {
