@@ -15,6 +15,10 @@ const AccountButton = styled(ButtonIcon)`
     props.$active &&
     css`
       background-color: var(--color-grey-200);
+
+      & svg {
+        color: var(--color-grey-600);
+      }
     `}
 `;
 
@@ -44,6 +48,53 @@ function HeaderMenu() {
 }
 
 export default HeaderMenu;
+
+// import { useLocation, useNavigate } from "react-router-dom";
+// import styled, { css } from "styled-components";
+// import ButtonIcon from "./ButtonIcon";
+// import { HiOutlineUser } from "react-icons/hi2";
+// import Logout from "../features/authentication/Logout";
+// import DarkModeToggle from "./DarkModeToggle";
+
+// const StyledHeaderMenu = styled.ul`
+//   display: flex;
+//   gap: 0.4rem;
+// `;
+
+// const AccountButton = styled(ButtonIcon)`
+//   ${(props) =>
+//     props.$active &&
+//     css`
+//       background-color: var(--color-grey-200);
+//     `}
+// `;
+
+// function HeaderMenu() {
+//   const navigate = useNavigate();
+//   const { pathname } = useLocation();
+//   const isAccountActive = pathname === "/account";
+
+//   return (
+//     <StyledHeaderMenu>
+//       <li>
+//         <AccountButton
+//           onClick={() => navigate("/account")}
+//           $active={isAccountActive}
+//         >
+//           <HiOutlineUser />
+//         </AccountButton>
+//       </li>
+//       <li>
+//         <DarkModeToggle />
+//       </li>
+//       <li>
+//         <Logout />
+//       </li>
+//     </StyledHeaderMenu>
+//   );
+// }
+
+// export default HeaderMenu;
 
 // import { useNavigate } from "react-router-dom";
 // import styled from "styled-components";

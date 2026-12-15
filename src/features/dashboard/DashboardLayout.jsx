@@ -12,8 +12,8 @@ function DashboardLayout() {
     <StyledDashboardLayout>
       <div>Statistics</div>
       <div>Today&apos;s Schedule</div>
-      <div>Chart Tour Durations</div>
-      <div>Chart Sales</div>
+      <div>Tour Durations Chart</div>
+      <div>Sales Chart</div>
     </StyledDashboardLayout>
   );
 }
