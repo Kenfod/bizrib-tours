@@ -3,6 +3,7 @@ import { useRecentBookings } from "./useRecentBookings";
 import Spinner from "../../ui/Spinner";
 import { useRecentVisits } from "./useRecentVisits";
 import Stats from "./Stats";
+import SalesChart from "./SalesChart";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -22,7 +23,7 @@ function DashboardLayout() {
 
   if (isLoading1 || isLoading2) return <Spinner />;
 
-  console.log(bookings);
+  // console.log(bookings);
 
   return (
     <StyledDashboardLayout>
@@ -33,7 +34,7 @@ function DashboardLayout() {
       />
       <div>Today&apos;s Schedule</div>
       <div>Tour Durations Chart</div>
-      <div>Sales Chart</div>
+      <SalesChart bookings={bookings} numDays={numDays} />
     </StyledDashboardLayout>
   );
 }

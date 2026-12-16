@@ -18,8 +18,8 @@ function Stats({ bookings, confirmedVisits, numDays }) {
   const onTour = confirmedVisits.length;
 
   // 4.Tour utilization = total booked tour days / all available tour days
-  const utilization =
-    confirmedVisits.reduce((acc, cur) => acc + cur.numDays, 0) / numDays;
+  const utilization = onTour / numDays;
+  // confirmedVisits.length.reduce((acc, cur) => acc + cur.numDays, 0) / numDays;
 
   return (
     <>
