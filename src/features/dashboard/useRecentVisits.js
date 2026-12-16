@@ -20,5 +20,5 @@ export function useRecentVisits() {
     (visit) => visit.status === "on-tour" || visit.status === "completed",
   );
 
-  return { isLoading, visits, confirmedVisits };
+  return { isLoading, visits, confirmedVisits, numDays };
 }
