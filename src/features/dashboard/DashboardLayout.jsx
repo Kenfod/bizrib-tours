@@ -4,6 +4,7 @@ import Spinner from "../../ui/Spinner";
 import { useRecentVisits } from "./useRecentVisits";
 import Stats from "./Stats";
 import SalesChart from "./SalesChart";
+import DurationChart from "./DurationChart";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -33,7 +34,7 @@ function DashboardLayout() {
         numDays={numDays}
       />
       <div>Today&apos;s Schedule</div>
-      <div>Tour Durations Chart</div>
+      <DurationChart confirmedVisits={confirmedVisits} />
       <SalesChart bookings={bookings} numDays={numDays} />
     </StyledDashboardLayout>
   );
