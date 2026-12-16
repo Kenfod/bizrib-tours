@@ -1,7 +1,6 @@
-import { createContext, useContext, useEffect } from "react";
+import { useEffect } from "react";
 import { useLocalStorageState } from "../hooks/useLocalStorageState";
-
-const DarkModeContext = createContext();
+import { DarkModeContext } from "./useDarkMode";
 
 function DarkModeProvider({ children }) {
   const [isDarkMode, setIsDarkMode] = useLocalStorageState(false, "isDarkMode");
@@ -30,12 +29,4 @@ function DarkModeProvider({ children }) {
   );
 }
 
-function useDarkMode() {
-  const context = useContext(DarkModeContext);
-  if (context === undefined)
-    throw new Error("DarkModeContext was used outside of DarkModeProvider");
-  return context;
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export { DarkModeProvider, useDarkMode };
+export { DarkModeProvider };
