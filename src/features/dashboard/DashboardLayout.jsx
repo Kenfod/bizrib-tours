@@ -16,7 +16,12 @@ const StyledDashboardLayout = styled.div`
 
 function DashboardLayout() {
   const { bookings, isLoading: isLoading1 } = useRecentBookings();
-  const { confirmedVisits, isLoading: isLoading2, numDays } = useRecentVisits();
+  const {
+    confirmedVisits,
+    onTourVisits,
+    isLoading: isLoading2,
+    numDays,
+  } = useRecentVisits();
 
   if (isLoading1 || isLoading2) return <Spinner />;
 
@@ -27,6 +32,7 @@ function DashboardLayout() {
       <Stats
         bookings={bookings}
         confirmedVisits={confirmedVisits}
+        onTourVisits={onTourVisits}
         numDays={numDays}
       />
       <TodayActivity />

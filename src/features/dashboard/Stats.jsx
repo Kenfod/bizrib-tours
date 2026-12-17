@@ -7,7 +7,7 @@ import {
 import Stat from "./Stat";
 import { formatCurrency } from "../../utils/helpers";
 
-function Stats({ bookings, confirmedVisits, numDays }) {
+function Stats({ bookings, confirmedVisits, onTourVisits, numDays }) {
   // 1. Number of bookings
   const numBookings = bookings.length;
 
@@ -15,7 +15,7 @@ function Stats({ bookings, confirmedVisits, numDays }) {
   const sales = bookings.reduce((acc, cur) => acc + cur.totalPrice, 0);
 
   // 3. On Tour
-  const onTour = confirmedVisits.length;
+  const onTour = onTourVisits.length;
 
   // 4.Tour utilization = total booked tour days / all available tour days
   const utilization = onTour / numDays;
