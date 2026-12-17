@@ -95,6 +95,7 @@ async function createBookings() {
     };
   });
 
+  // uploaded Bookings listed on the console
   console.log(finalBookings);
 
   const { error } = await supabase.from("bookings").insert(finalBookings);
