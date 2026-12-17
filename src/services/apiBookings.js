@@ -94,8 +94,8 @@ export async function getVisitsTodayActivity() {
     .order("created_at");
 
   // Equivalent to this. But by querying this, we only download the data we actually need, otherwise we would need ALL bookings ever created
-  // (stay.status === 'unconfirmed' && isToday(new Date(stay.startDate))) ||
-  // (stay.status === 'checked-in' && isToday(new Date(stay.endDate)))
+  // (visit.status === 'unconfirmed' && isToday(new Date(visit.startDate))) ||
+  // (visit.status === 'checked-in' && isToday(new Date(visit.endDate)))
 
   if (error) {
     console.error(error);

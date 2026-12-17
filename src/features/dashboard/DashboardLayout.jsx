@@ -5,6 +5,7 @@ import { useRecentVisits } from "./useRecentVisits";
 import Stats from "./Stats";
 import SalesChart from "./SalesChart";
 import DurationChart from "./DurationChart";
+import TodayActivity from "../check-in-out/TodayActivity";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -15,12 +16,7 @@ const StyledDashboardLayout = styled.div`
 
 function DashboardLayout() {
   const { bookings, isLoading: isLoading1 } = useRecentBookings();
-  const {
-    visits,
-    confirmedVisits,
-    isLoading: isLoading2,
-    numDays,
-  } = useRecentVisits();
+  const { confirmedVisits, isLoading: isLoading2, numDays } = useRecentVisits();
 
   if (isLoading1 || isLoading2) return <Spinner />;
 
@@ -33,7 +29,7 @@ function DashboardLayout() {
         confirmedVisits={confirmedVisits}
         numDays={numDays}
       />
-      <div>Today&apos;s Schedule</div>
+      <TodayActivity />
       <DurationChart confirmedVisits={confirmedVisits} />
       <SalesChart bookings={bookings} numDays={numDays} />
     </StyledDashboardLayout>
