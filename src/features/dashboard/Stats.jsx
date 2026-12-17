@@ -1,13 +1,14 @@
 import {
   HiOutlineBanknotes,
   HiOutlineCalendarDateRange,
-  HiOutlineChartBar,
+  // HiOutlineChartBar,
   HiOutlineClipboardDocumentList,
+  HiOutlineCurrencyDollar,
 } from "react-icons/hi2";
 import Stat from "./Stat";
 import { formatCurrency } from "../../utils/helpers";
 
-function Stats({ bookings, confirmedVisits, onTourVisits, numDays }) {
+function Stats({ bookings, onTourVisits }) {
   // 1. Number of bookings
   const numBookings = bookings.length;
 
@@ -17,9 +18,10 @@ function Stats({ bookings, confirmedVisits, onTourVisits, numDays }) {
   // 3. On Tour
   const onTour = onTourVisits.length;
 
-  // 4.Tour utilization = total booked tour days / all available tour days
-  const utilization = onTour / numDays;
-  // confirmedVisits.length.reduce((acc, cur) => acc + cur.numDays, 0) / numDays;
+  // 4.Unpaid tours balance (revenue still due on arrival)
+  const unpaidBalance = bookings
+    .filter((booking) => !booking.isPaid)
+    .reduce((acc, cur) => acc + cur.totalPrice, 0);
 
   return (
     <>
@@ -42,10 +44,11 @@ function Stats({ bookings, confirmedVisits, onTourVisits, numDays }) {
         value={onTour}
       />
       <Stat
-        title="Tour Utilization"
+        title="Unpaid Tours"
         color="red"
-        icon={<HiOutlineChartBar />}
-        value={Math.round(utilization * 100) + "%"}
+        icon={<HiOutlineCurrencyDollar />}
+        // icon={<HiOutlineChartBar />}
+        value={formatCurrency(unpaidBalance)}
       />
     </>
   );

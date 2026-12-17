@@ -29,12 +29,7 @@ function DashboardLayout() {
 
   return (
     <StyledDashboardLayout>
-      <Stats
-        bookings={bookings}
-        confirmedVisits={confirmedVisits}
-        onTourVisits={onTourVisits}
-        numDays={numDays}
-      />
+      <Stats bookings={bookings} onTourVisits={onTourVisits} />
       <TodayActivity />
       <DurationChart confirmedVisits={confirmedVisits} />
       <SalesChart bookings={bookings} numDays={numDays} />
